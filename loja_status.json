@@ -1,0 +1,20 @@
+{
+  "atualizado_em": "2026-12-09 09:10:41",
+  "whatsapp_numero": "5517999999999",
+  "estoque": {
+    "ima": 0,
+    "botton": 0
+  },
+  "precos_centavos": {
+    "unit_cheio": 600,
+    "kit6": 3000,
+    "kit9": 4200,
+    "kit12": 5000
+  },
+  "frete_centavos": {
+    "retirada_local": 0,
+    "motoboy_local": 700,
+    "estado_sp": 1490,
+    "outros_estados": 2190
+  }
+}
