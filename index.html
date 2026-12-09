@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fábrica Vânia • Ímãs e Bottons Personalizados</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-inner: #0f172a;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --blue: #38bdf8;
+      --amber: #f59e0b;
+      --danger: #f87171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 14px 36px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container { width: 100%; max-width: 480px; }
+
+    .header { text-align: center; padding: 14px 10px 18px; }
+
+    .badge-brand {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+    .header p { font-size: 13.5px; color: var(--muted); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .option-btn {
+      background: var(--card-inner);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn.active { border-color: var(--accent); background: rgba(16, 185, 129, 0.12); }
+    .option-btn.sold-out { opacity: 0.55; border-color: var(--border); }
+    .option-btn strong { display: block; font-size: 15px; margin-bottom: 2px; }
+    .option-btn span { font-size: 12px; color: var(--muted); }
+
+    .grid-kits { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .kit-btn {
+      position: relative;
+      background: var(--card-inner);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px 12px;
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .kit-btn.active { border-color: var(--accent); background: rgba(16, 185, 129, 0.12); }
+    .kit-btn.disabled { opacity: 0.4; pointer-events: none; }
+
+    .tag-popular {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--amber);
+      color: #0f172a;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .kit-qtd { font-size: 16px; font-weight: 800; display: block; }
+    .kit-price { font-size: 17px; font-weight: 800; color: var(--accent); display: block; margin: 2px 0; }
+    .kit-unit { font-size: 11.5px; color: var(--muted); display: block; }
+
+    .stock-banner {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(248, 113, 113, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      color: #fecaca;
+    }
+    .stock-banner.visible { display: block; }
+
+    .custom-box {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .custom-box.visible { display: block; }
+
+    .custom-row { display: flex; align-items: center; gap: 10px; }
+    .custom-row input { width: 110px; text-align: center; font-size: 18px; font-weight: 800; }
+
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      background: var(--card-inner);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus { border-color: var(--blue); }
+
+    .hint { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+    .hint.error { color: var(--danger); font-weight: 600; }
+
+    .cep-row { display: flex; gap: 8px; }
+    .btn-cep {
+      background: #334155;
+      color: var(--text);
+      border: none;
+      border-radius: 10px;
+      padding: 0 16px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .frete-options { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .frete-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-inner);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+    .frete-item.active { border-color: var(--accent); background: rgba(16, 185, 129, 0.1); }
+
+    .summary-card {
+      background: linear-gradient(145deg, #1e293b, #162032);
+      border: 1.5px solid var(--accent);
+    }
+
+    .summary-line { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; color: #cbd5e1; }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 6px;
+    }
+    .summary-total span:first-child { font-size: 15px; font-weight: 700; }
+    .total-value { font-size: 26px; font-weight: 900; color: var(--accent); }
+
+    .savings-pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background: var(--accent);
+      color: #06281e;
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: background 0.15s ease;
+    }
+    .btn-whatsapp:hover:not(:disabled) { background: var(--accent-hover); color: #fff; }
+    .btn-whatsapp:disabled { background: #334155; color: #94a3b8; cursor: not-allowed; }
+
+    .footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="badge-brand">FÁBRICA VÂNIA • PERSONALIZADOS</div>
+      <h1>Monte seu Pedido</h1>
+      <p>Escolha o modelo, a quantidade e calcule o envio na hora.</p>
+    </div>
+
+    <div class="card">
+      <div class="step-title">1. Escolha o Produto (5×5 cm)</div>
+      <div class="grid-2">
+        <div class="option-btn active" id="opt-ima" onclick="selecionarProduto('ima')">
+          <strong>🧲 Ímã de Geladeira</strong>
+          <span id="sub-ima">Manta magnética total</span>
+        </div>
+        <div class="option-btn" id="opt-botton" onclick="selecionarProduto('botton')">
+          <strong>📌 Botton Alfinete</strong>
+          <span id="sub-botton">Para roupas e mochilas</span>
+        </div>
+      </div>
+      <div class="stock-banner" id="stock-banner"></div>
+    </div>
+
+    <div class="card">
+      <div class="step-title">2. Escolha a Quantidade</div>
+      <div class="grid-kits">
+        <div class="kit-btn" id="kit-6" onclick="selecionarKit(6)">
+          <span class="kit-qtd">6 unidades</span>
+          <span class="kit-price" id="lbl-p6">R$ 30,00</span>
+          <span class="kit-unit" id="lbl-u6">R$ 5,00 cada</span>
+        </div>
+
+        <div class="kit-btn" id="kit-9" onclick="selecionarKit(9)">
+          <span class="kit-qtd">9 unidades</span>
+          <span class="kit-price" id="lbl-p9">R$ 42,00</span>
+          <span class="kit-unit" id="lbl-u9">R$ 4,67 cada</span>
+        </div>
+
+        <div class="kit-btn active" id="kit-12" onclick="selecionarKit(12)">
+          <span class="tag-popular">MAIS PEDIDO</span>
+          <span class="kit-qtd">12 unidades</span>
+          <span class="kit-price" id="lbl-p12">R$ 50,00</span>
+          <span class="kit-unit" id="lbl-u12">R$ 4,17 cada</span>
+        </div>
+
+        <div class="kit-btn" id="kit-custom" onclick="ativarPersonalizado()">
+          <span class="kit-qtd">Personalizado</span>
+          <span class="kit-price" id="lbl-pcustom">6 a 100 un.</span>
+          <span class="kit-unit">Eventos e festas</span>
+        </div>
+      </div>
+
+      <div class="custom-box" id="custom-box">
+        <div class="custom-row">
+          <input type="number" id="input-custom-qtd" min="6" max="100" value="12" oninput="atualizarQtdCustom()" />
+          <div class="hint" id="custom-hint">
+            Digite entre <strong>6 e 100</strong> unidades.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step-title">3. Entrega ou Retirada (CEP)</div>
+      <div class="cep-row">
+        <input type="text" id="input-cep" maxlength="9" placeholder="Digite seu CEP (ex: 14700-000)" oninput="mascaraCep(this)" />
+        <button class="btn-cep" onclick="consultarCep()">Calcular</button>
+      </div>
+      <div class="hint" id="cep-status">Informe o CEP para ver as opções de retirada ou envio.</div>
+      <div class="frete-options" id="frete-options"></div>
+    </div>
+
+    <div class="card summary-card">
+      <div class="step-title">4. Resumo do Pedido</div>
+      <div style="margin-bottom: 12px;">
+        <input type="text" id="input-nome" placeholder="Seu nome (opcional)" />
+      </div>
+
+      <div class="summary-line">
+        <span id="resumo-item">12x Ímã de Geladeira (R$ 4,17/un.)</span>
+        <span id="resumo-subtotal">R$ 50,00</span>
+      </div>
+      <div class="summary-line">
+        <span id="resumo-frete-label">Envio / Retirada</span>
+        <span id="resumo-frete-valor">Informe o CEP</span>
+      </div>
+
+      <div class="summary-total">
+        <span>Total Estimado</span>
+        <span class="total-value" id="resumo-total">R$ 50,00</span>
+      </div>
+      <div id="savings-container"></div>
+
+      <button class="btn-whatsapp" id="btn-enviar" onclick="enviarWhatsApp()">
+        Enviar Pedido no WhatsApp ➔
+      </button>
+      <div class="footer-note">
+        Na próxima tela, basta anexar suas fotos direto na conversa.<br />
+        Dica: envie as fotos como <strong>Documento</strong> para máxima nitidez.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      WHATSAPP_NUMERO: "5517999999999",
+      PRECO_UNIT_CHEIO_CENTAVOS: 600,
+      PRECO_KIT6_CENTAVOS: 3000,
+      PRECO_KIT9_CENTAVOS: 4200,
+      PRECO_KIT12_CENTAVOS: 5000,
+      QTD_MINIMA: 6,
+      QTD_MAXIMA: 100,
+      ESTOQUE_IMA: 100,
+      ESTOQUE_BOTTON: 100,
+      CIDADE_LOCAL: "Bebedouro",
+      UF_LOCAL: "SP",
+      FRETE_RETIRADA_LOCAL: 0,
+      FRETE_MOTOBOY_LOCAL: 700,
+      FRETE_ESTADO_SP: 1490,
+      FRETE_OUTROS_ESTADOS: 2190
+    };
+
+    let estado = {
+      produto: "ima",
+      modoCustom: false,
+      quantidade: 12,
+      cidade: "",
+      uf: "",
+      cepLimpo: "",
+      opcoesFrete: [],
+      freteSelecionadoIdx: -1
+    };
+
+    function formatarMoeda(centavos) {
+      return "R$ " + (centavos / 100).toFixed(2).replace(".", ",");
+    }
+
+    function obterLimiteProdutoAtual() {
+      const disp = estado.produto === "ima" ? CONFIG.ESTOQUE_IMA : CONFIG.ESTOQUE_BOTTON;
+      return Math.min(CONFIG.QTD_MAXIMA, Math.max(0, disp));
+    }
+
+    function calcularSubtotalCentavos(qtd) {
+      if (qtd === 6) return CONFIG.PRECO_KIT6_CENTAVOS;
+      if (qtd === 9) return CONFIG.PRECO_KIT9_CENTAVOS;
+      if (qtd === 12) return CONFIG.PRECO_KIT12_CENTAVOS;
+      if (qtd < 6) return qtd * CONFIG.PRECO_UNIT_CHEIO_CENTAVOS;
+      if (qtd <= 8) return Math.round((qtd * CONFIG.PRECO_KIT6_CENTAVOS) / 6);
+      if (qtd <= 11) {
+        const media9 = Math.round(CONFIG.PRECO_KIT9_CENTAVOS / 9);
+        return Math.min(CONFIG.PRECO_KIT12_CENTAVOS - 50, qtd * media9);
+      }
+      return Math.round((qtd * CONFIG.PRECO_KIT12_CENTAVOS) / 12);
+    }
+
+    function atualizarTextosPreços() {
+      document.getElementById("lbl-p6").textContent = formatarMoeda(CONFIG.PRECO_KIT6_CENTAVOS);
+      document.getElementById("lbl-u6").textContent = formatarMoeda(Math.round(CONFIG.PRECO_KIT6_CENTAVOS / 6)) + " cada";
+
+      document.getElementById("lbl-p9").textContent = formatarMoeda(CONFIG.PRECO_KIT9_CENTAVOS);
+      document.getElementById("lbl-u9").textContent = formatarMoeda(Math.round(CONFIG.PRECO_KIT9_CENTAVOS / 9)) + " cada";
+
+      document.getElementById("lbl-p12").textContent = formatarMoeda(CONFIG.PRECO_KIT12_CENTAVOS);
+      document.getElementById("lbl-u12").textContent = formatarMoeda(Math.round(CONFIG.PRECO_KIT12_CENTAVOS / 12)) + " cada";
+    }
+
+    function aplicarRegrasEstoque() {
+      const subIma = document.getElementById("sub-ima");
+      const subBot = document.getElementById("sub-botton");
+      const optIma = document.getElementById("opt-ima");
+      const optBot = document.getElementById("opt-botton");
+
+      if (CONFIG.ESTOQUE_IMA < CONFIG.QTD_MINIMA) {
+        subIma.textContent = "Esgotado no momento";
+        optIma.classList.add("sold-out");
+      } else {
+        subIma.textContent = `Disponível (${CONFIG.ESTOQUE_IMA} un.)`;
+        optIma.classList.remove("sold-out");
+      }
+
+      if (CONFIG.ESTOQUE_BOTTON < CONFIG.QTD_MINIMA) {
+        subBot.textContent = "Esgotado no momento";
+        optBot.classList.add("sold-out");
+      } else {
+        subBot.textContent = `Disponível (${CONFIG.ESTOQUE_BOTTON} un.)`;
+        optBot.classList.remove("sold-out");
+      }
+
+      const limite = obterLimiteProdutoAtual();
+      const banner = document.getElementById("stock-banner");
+      const btnEnviar = document.getElementById("btn-enviar");
+
+      document.getElementById("kit-6").classList.toggle("disabled", limite < 6);
+      document.getElementById("kit-9").classList.toggle("disabled", limite < 9);
+      document.getElementById("kit-12").classList.toggle("disabled", limite < 12);
+      document.getElementById("kit-custom").classList.toggle("disabled", limite < 6);
+
+      if (limite < CONFIG.QTD_MINIMA) {
+        banner.classList.add("visible");
+        banner.textContent = "Este modelo está temporariamente esgotado (reposição em breve).";
+        btnEnviar.disabled = true;
+        btnEnviar.textContent = "Produto Esgotado";
+        atualizarResumo();
+        return;
+      }
+
+      btnEnviar.disabled = false;
+      btnEnviar.textContent = "Enviar Pedido no WhatsApp ➔";
+
+      if (limite < 24) {
+        banner.classList.add("visible");
+        banner.textContent = `Últimas ${limite} unidades disponíveis deste modelo!`;
+      } else {
+        banner.classList.remove("visible");
+      }
+
+      document.getElementById("lbl-pcustom").textContent = `6 a ${limite} un.`;
+      const inpCustom = document.getElementById("input-custom-qtd");
+      inpCustom.max = limite;
+
+      if (estado.quantidade > limite) {
+        if (!estado.modoCustom) {
+          if (limite >= 9) selecionarKit(9);
+          else selecionarKit(6);
+        } else {
+          inpCustom.value = limite;
+          atualizarQtdCustom();
+        }
+      } else {
+        atualizarResumo();
+      }
+    }
+
+    function selecionarProduto(tipo) {
+      estado.produto = tipo;
+      document.getElementById("opt-ima").classList.toggle("active", tipo === "ima");
+      document.getElementById("opt-botton").classList.toggle("active", tipo === "botton");
+      aplicarRegrasEstoque();
+    }
+
+    function limparSelecaoKits() {
+      ["kit-6", "kit-9", "kit-12", "kit-custom"].forEach(id => {
+        document.getElementById(id).classList.remove("active");
+      });
+    }
+
+    function selecionarKit(qtd) {
+      const limite = obterLimiteProdutoAtual();
+      if (qtd > limite) return;
+      estado.modoCustom = false;
+      estado.quantidade = qtd;
+      limparSelecaoKits();
+      document.getElementById("kit-" + qtd).classList.add("active");
+      document.getElementById("custom-box").classList.remove("visible");
+      atualizarResumo();
+    }
+
+    function ativarPersonalizado() {
+      const limite = obterLimiteProdutoAtual();
+      if (limite < CONFIG.QTD_MINIMA) return;
+      estado.modoCustom = true;
+      limparSelecaoKits();
+      document.getElementById("kit-custom").classList.add("active");
+      document.getElementById("custom-box").classList.add("visible");
+      const inp = document.getElementById("input-custom-qtd");
+      if (parseInt(inp.value, 10) > limite) inp.value = limite;
+      atualizarQtdCustom();
+    }
+
+    function atualizarQtdCustom() {
+      const inp = document.getElementById("input-custom-qtd");
+      const hint = document.getElementById("custom-hint");
+      const limite = obterLimiteProdutoAtual();
+      let val = parseInt(inp.value, 10);
+
+      if (isNaN(val) || val < CONFIG.QTD_MINIMA) {
+        hint.className = "hint error";
+        hint.innerHTML = `Quantidade mínima: <strong>${CONFIG.QTD_MINIMA} unidades</strong>.`;
+        estado.quantidade = CONFIG.QTD_MINIMA;
+      } else if (val > limite) {
+        inp.value = limite;
+        estado.quantidade = limite;
+        hint.className = "hint error";
+        hint.innerHTML = `Limite máximo disponível agora: <strong>${limite} unidades</strong>.`;
+      } else {
+        estado.quantidade = val;
+        hint.className = "hint";
+        hint.innerHTML = `Calculado a ${formatarMoeda(Math.round(calcularSubtotalCentavos(val) / val))}/un. (máx. ${limite} un.).`;
+      }
+      atualizarResumo();
+    }
+
+    function mascaraCep(inp) {
+      let v = inp.value.replace(/\D/g, "").slice(0, 8);
+      inp.value = v.length > 5 ? v.slice(0, 5) + "-" + v.slice(5) : v;
+      if (v.length === 8) consultarCep();
+    }
+
+    async function consultarCep() {
+      const cep = document.getElementById("input-cep").value.replace(/\D/g, "");
+      const statusEl = document.getElementById("cep-status");
+      const optionsEl = document.getElementById("frete-options");
+
+      if (cep.length !== 8) {
+        statusEl.className = "hint error";
+        statusEl.textContent = "Digite um CEP válido com 8 números.";
+        return;
+      }
+
+      statusEl.className = "hint";
+      statusEl.textContent = "Consultando CEP...";
+      optionsEl.innerHTML = "";
+
+      try {
+        const resp = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+        const data = await resp.json();
+
+        if (data.erro) {
+          statusEl.className = "hint error";
+          statusEl.textContent = "CEP não encontrado. Confira os números digitados.";
+          estado.opcoesFrete = [];
+          estado.freteSelecionadoIdx = -1;
+          atualizarResumo();
+          return;
+        }
+
+        estado.cepLimpo = cep.slice(0, 5) + "-" + cep.slice(5);
+        estado.cidade = data.localidade;
+        estado.uf = data.uf;
+
+        statusEl.className = "hint";
+        statusEl.innerHTML = `Destino: <strong>${data.localidade} - ${data.uf}</strong>`;
+
+        const ehLocal =
+          data.localidade.trim().toLowerCase() === CONFIG.CIDADE_LOCAL.toLowerCase() &&
+          data.uf.toUpperCase() === CONFIG.UF_LOCAL.toUpperCase();
+
+        if (ehLocal) {
+          estado.opcoesFrete = [
+            { nome: "Retirar em Bebedouro-SP", valor: CONFIG.FRETE_RETIRADA_LOCAL },
+            { nome: "Entrega na cidade (Bebedouro-SP)", valor: CONFIG.FRETE_MOTOBOY_LOCAL }
+          ];
+        } else if (data.uf.toUpperCase() === CONFIG.UF_LOCAL.toUpperCase()) {
+          estado.opcoesFrete = [
+            { nome: "Envio Correios (Estado de SP)", valor: CONFIG.FRETE_ESTADO_SP }
+          ];
+        } else {
+          estado.opcoesFrete = [
+            { nome: `Envio Correios (${data.localidade}-${data.uf})`, valor: CONFIG.FRETE_OUTROS_ESTADOS }
+          ];
+        }
+
+        estado.freteSelecionadoIdx = 0;
+        renderizarOpcoesFrete();
+        atualizarResumo();
+      } catch (e) {
+        statusEl.className = "hint error";
+        statusEl.textContent = "Não foi possível consultar o CEP agora. Verifique sua internet.";
+      }
+    }
+
+    function renderizarOpcoesFrete() {
+      const container = document.getElementById("frete-options");
+      container.innerHTML = "";
+      estado.opcoesFrete.forEach((op, idx) => {
+        const div = document.createElement("div");
+        div.className = "frete-item" + (idx === estado.freteSelecionadoIdx ? " active" : "");
+        div.onclick = () => {
+          estado.freteSelecionadoIdx = idx;
+          renderizarOpcoesFrete();
+          atualizarResumo();
+        };
+        const precoTxt = op.valor === 0 ? "GRÁTIS" : formatarMoeda(op.valor);
+        div.innerHTML = `<span>${op.nome}</span><strong>${precoTxt}</strong>`;
+        container.appendChild(div);
+      });
+    }
+
+    function atualizarResumo() {
+      const qtd = estado.quantidade;
+      const subtotal = calcularSubtotalCentavos(qtd);
+      const unitMedia = Math.round(subtotal / qtd);
+      const nomeProd = estado.produto === "ima" ? "Ímã de Geladeira" : "Botton Alfinete";
+
+      document.getElementById("resumo-item").textContent =
+        `${qtd}x ${nomeProd} (${formatarMoeda(unitMedia)}/un.)`;
+      document.getElementById("resumo-subtotal").textContent = formatarMoeda(subtotal);
+
+      let freteVal = 0;
+      if (estado.freteSelecionadoIdx >= 0 && estado.opcoesFrete[estado.freteSelecionadoIdx]) {
+        const op = estado.opcoesFrete[estado.freteSelecionadoIdx];
+        freteVal = op.valor;
+        document.getElementById("resumo-frete-label").textContent = op.nome;
+        document.getElementById("resumo-frete-valor").textContent =
+          freteVal === 0 ? "Grátis" : formatarMoeda(freteVal);
+      } else {
+        document.getElementById("resumo-frete-label").textContent = "Envio / Retirada";
+        document.getElementById("resumo-frete-valor").textContent = "Informe o CEP";
+      }
+
+      const total = subtotal + freteVal;
+      document.getElementById("resumo-total").textContent = formatarMoeda(total);
+
+      const semDesconto = qtd * CONFIG.PRECO_UNIT_CHEIO_CENTAVOS;
+      const economia = semDesconto - subtotal;
+      const savEl = document.getElementById("savings-container");
+      savEl.innerHTML = economia > 0
+        ? `<span class="savings-pill">Você economiza ${formatarMoeda(economia)} neste kit</span>`
+        : "";
+    }
+
+    function gerarCodigoPedido() {
+      const agora = new Date();
+      const dd = String(agora.getDate()).padStart(2, "0");
+      const mm = String(agora.getMonth() + 1).padStart(2, "0");
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let rand = "";
+      for (let i = 0; i < 3; i++) {
+        rand += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      const suf = estado.produto === "ima" ? "I" : "B";
+      return `PED-${dd}${mm}-${rand}-${estado.quantidade}${suf}`;
+    }
+
+    function enviarWhatsApp() {
+      const limite = obterLimiteProdutoAtual();
+      if (limite < CONFIG.QTD_MINIMA || estado.quantidade > limite) {
+        alert("Quantidade indisponível no estoque atual.");
+        return;
+      }
+
+      const codigo = gerarCodigoPedido();
+      const nome = document.getElementById("input-nome").value.trim();
+      const nomeProd = estado.produto === "ima" ? "Ímã de Geladeira (5x5 cm)" : "Botton Alfinete (5x5 cm)";
+      const subtotal = calcularSubtotalCentavos(estado.quantidade);
+
+      let textoFrete = "A combinar (CEP não informado)";
+      let freteVal = 0;
+      if (estado.freteSelecionadoIdx >= 0 && estado.opcoesFrete[estado.freteSelecionadoIdx]) {
+        const op = estado.opcoesFrete[estado.freteSelecionadoIdx];
+        freteVal = op.valor;
+        textoFrete = `${op.nome} (${freteVal === 0 ? "Grátis" : formatarMoeda(freteVal)}) - CEP ${estado.cepLimpo}`;
+      }
+
+      const total = subtotal + freteVal;
+
+      let msg = `Olá, Fábrica Vânia! Gostaria de fazer um pedido:\n\n`;
+      msg += `*Código:* ${codigo}\n`;
+      if (nome) msg += `*Cliente:* ${nome}\n`;
+      msg += `*Produto:* ${estado.quantidade}x ${nomeProd}\n`;
+      msg += `*Entrega:* ${textoFrete}\n`;
+      msg += `*Total:* ${formatarMoeda(total)}\n\n`;
+      msg += `_Estou enviando as ${estado.quantidade} foto(s) logo abaixo para produção!_`;
+
+      const url = `https://wa.me/${CONFIG.WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    async function carregarStatusAoVivo() {
+      try {
+        const resp = await fetch(`loja_status.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) throw new Error("Sem status remoto");
+        const dados = await resp.json();
+
+        if (dados.whatsapp_numero) CONFIG.WHATSAPP_NUMERO = dados.whatsapp_numero;
+        if (dados.estoque) {
+          CONFIG.ESTOQUE_IMA = Number(dados.estoque.ima ?? 0);
+          CONFIG.ESTOQUE_BOTTON = Number(dados.estoque.botton ?? 0);
+        }
+        if (dados.precos_centavos) {
+          CONFIG.PRECO_UNIT_CHEIO_CENTAVOS = Number(dados.precos_centavos.unit_cheio ?? 600);
+          CONFIG.PRECO_KIT6_CENTAVOS = Number(dados.precos_centavos.kit6 ?? 3000);
+          CONFIG.PRECO_KIT9_CENTAVOS = Number(dados.precos_centavos.kit9 ?? 4200);
+          CONFIG.PRECO_KIT12_CENTAVOS = Number(dados.precos_centavos.kit12 ?? 5000);
+        }
+        if (dados.frete_centavos) {
+          CONFIG.FRETE_MOTOBOY_LOCAL = Number(dados.frete_centavos.motoboy_local ?? 700);
+          CONFIG.FRETE_ESTADO_SP = Number(dados.frete_centavos.estado_sp ?? 1490);
+          CONFIG.FRETE_OUTROS_ESTADOS = Number(dados.frete_centavos.outros_estados ?? 2190);
+        }
+
+        if (CONFIG.ESTOQUE_IMA < CONFIG.QTD_MINIMA && CONFIG.ESTOQUE_BOTTON >= CONFIG.QTD_MINIMA) {
+          estado.produto = "botton";
+          document.getElementById("opt-ima").classList.remove("active");
+          document.getElementById("opt-botton").classList.add("active");
+        }
+      } catch (e) {}
+
+      atualizarTextosPreços();
+      aplicarRegrasEstoque();
+    }
+
+    carregarStatusAoVivo();
+  </script>
+</body>
+</html>
